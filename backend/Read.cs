@@ -1,4 +1,4 @@
-namespace backend
+namespace backend.Read
 {
     public class Read
     {

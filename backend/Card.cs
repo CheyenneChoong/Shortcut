@@ -1,26 +1,10 @@
-namespace backend
+namespace backend.Card
 {
     public class Card
     {
-        public Card()
-        {
-            // Constructor
-        }
-
-        public void getId()
-        {
-            // Returns ID.
-        }
-
-        public void getName()
-        {
-            // Returns the name.
-        }
-
-        public void getDirectory()
-        {
-            // Returns the directory link.
-        }
+        public required string Id { get; set; }
+        public required string Name { get; set; }
+        public required string Directory { get; set; }
 
         public void open()
         {

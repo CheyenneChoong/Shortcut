@@ -1,21 +1,9 @@
-namespace backend
+namespace backend.Box
 {
     public class Box
     {
-        public Box()
-        {
-            // Constructor.
-        }
-
-        public void getId()
-        {
-            // Returns ID.
-        }
-
-        public void getName()
-        {
-            // Returns the name.
-        }
+        public required string Id { get; set; }
+        public required string Name { get; set; }
 
         public void select()
         {
