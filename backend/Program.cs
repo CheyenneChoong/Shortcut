@@ -1,6 +1,7 @@
 ﻿using System.Text.Json;
 using backend.Setup;
 using backend.Box;
+using backend.Create;
 
 class Program
 {
@@ -41,7 +42,8 @@ class Program
             File.WriteAllText("directory.json", jsonString);
         }
 
-        var directoryJson = File.ReadAllText(directoryLink);
-        Dictionary<string, Box> boxJson = JsonSerializer.Deserialize<Dictionary<string, Box>>(directoryJson) ?? new Dictionary<string, Box>();
+        Create create = new Create();
+        create.card("directory.json", "20261209170105", "Card 3", "Link 3");
+        Console.WriteLine("Code executed with no compiling error.");
     }
 }
