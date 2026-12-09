@@ -4,9 +4,9 @@ namespace backend.Box
 
     public class Box
     {
-        public string? Id { get; set; }
-        public string? Name { get; set; }
-        public List<Card>? Card { get; set; }
+        public string Id { get; set; } = "";
+        public string Name { get; set; } = "";
+        public Dictionary<string, Card> Card { get; set; } = new Dictionary<string, Card>();
 
         public void select()
         {

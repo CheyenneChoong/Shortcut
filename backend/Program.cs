@@ -17,12 +17,8 @@ class Program
             Setup newSetup = new Setup
             {
                 Data = @"directory.json",
-                LastAccessed = {},
             };
-
-            var options = new JsonSerializerOptions();
-            options.WriteIndented = true;
-            string jsonString = JsonSerializer.Serialize(newSetup, options);
+            string jsonString = JsonSerializer.Serialize(newSetup, new JsonSerializerOptions { WriteIndented = true });
             File.WriteAllText("cache.json", jsonString);
         }
 
@@ -40,14 +36,12 @@ class Program
             Console.WriteLine("File directory.json exists.");
         } else
         {
-            List<Box>? newBoxList = null;
-            var options = new JsonSerializerOptions();
-            options.WriteIndented = true;
-            string jsonString = JsonSerializer.Serialize(newBoxList, options);
+            Dictionary<string, Box> newBoxList = new Dictionary<string, Box>();
+            string jsonString = JsonSerializer.Serialize(newBoxList, new JsonSerializerOptions { WriteIndented = true });
             File.WriteAllText("directory.json", jsonString);
         }
 
         var directoryJson = File.ReadAllText(directoryLink);
-        var boxList = JsonSerializer.Deserialize<Box>(directoryJson);
+        Dictionary<string, Box> boxJson = JsonSerializer.Deserialize<Dictionary<string, Box>>(directoryJson) ?? new Dictionary<string, Box>();
     }
 }
