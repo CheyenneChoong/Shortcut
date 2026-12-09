@@ -1,6 +1,6 @@
-﻿using System;
-using System.Text.Json;
+﻿using System.Text.Json;
 using backend.Setup;
+using backend.Box;
 
 class Program
 {
@@ -11,10 +11,10 @@ class Program
         FileInfo check = new FileInfo(cacheLink);
         if (check.Exists)
         {
-            Console.WriteLine("File exists.");
+            Console.WriteLine("File cache.json exists.");
         } else
         {
-            Setup setup = new Setup
+            Setup newSetup = new Setup
             {
                 Data = @"directory.json",
                 LastAccessed = {},
@@ -22,9 +22,32 @@ class Program
 
             var options = new JsonSerializerOptions();
             options.WriteIndented = true;
-            string jsonString = JsonSerializer.Serialize(setup, options);
-            Console.WriteLine(jsonString);
+            string jsonString = JsonSerializer.Serialize(newSetup, options);
             File.WriteAllText("cache.json", jsonString);
         }
+
+        var cacheJson = File.ReadAllText(@"cache.json");
+        Setup? setup = JsonSerializer.Deserialize<Setup>(cacheJson);
+        if (setup == null)
+        {
+            Environment.Exit(1);
+        }
+
+        string directoryLink = setup.Data ?? "";
+        check = new FileInfo(directoryLink);
+        if (check.Exists)
+        {
+            Console.WriteLine("File directory.json exists.");
+        } else
+        {
+            List<Box>? newBoxList = null;
+            var options = new JsonSerializerOptions();
+            options.WriteIndented = true;
+            string jsonString = JsonSerializer.Serialize(newBoxList, options);
+            File.WriteAllText("directory.json", jsonString);
+        }
+
+        var directoryJson = File.ReadAllText(directoryLink);
+        var boxList = JsonSerializer.Deserialize<Box>(directoryJson);
     }
 }

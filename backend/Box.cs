@@ -1,9 +1,12 @@
 namespace backend.Box
 {
+    using backend.Card;
+
     public class Box
     {
-        public required string Id { get; set; }
-        public required string Name { get; set; }
+        public string? Id { get; set; }
+        public string? Name { get; set; }
+        public List<Card>? Card { get; set; }
 
         public void select()
         {
