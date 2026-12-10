@@ -5,6 +5,6 @@ namespace backend.Setup
     public class Setup
     {
         public string Data { get; set; } = "";
-        public Dictionary<string, Card> LastAccessed{ get; set; } = new Dictionary<string, Card>();
+        public List<Card> LastAccessed{ get; set; } = new List<Card>();
     }
 }
