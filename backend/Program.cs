@@ -1,6 +1,8 @@
 ﻿using System.Text.Json;
 using backend.Setup;
 using backend.Box;
+using backend.Read;
+using backend.Card;
 
 class Program
 {
@@ -40,8 +42,11 @@ class Program
             string jsonString = JsonSerializer.Serialize(newBoxList, new JsonSerializerOptions { WriteIndented = true });
             File.WriteAllText("directory.json", jsonString);
         }
-
         
+        Read read = new Read();
+        List<Card> testBox = read.cardList("directory.json", "20261209170219");
+        string test = JsonSerializer.Serialize(testBox);
+        Console.WriteLine(test);
         Console.WriteLine("Code executed with no compiling error.");
     }
 }

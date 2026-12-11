@@ -1,20 +1,42 @@
+using System.Text.Json;
+
 namespace backend.Read
 {
+    using backend.Box;
+    using backend.Card;
+    using backend.Setup;
+
     public class Read
     {
-        public void boxList()
+        public List<Box> boxList(string directory)
         {
-            // Returns a list of all the boxes.
+            var directoryJson = File.ReadAllText(directory);
+            Dictionary<string, Box> boxDict = JsonSerializer.Deserialize<Dictionary<string, Box>>(directoryJson) ?? new Dictionary<string, Box>();
+            List<Box> boxList = new List<Box>();
+            foreach (string key in boxDict.Keys)
+            {
+                boxList.Add(boxDict[key]);
+            }
+            return boxList;
         }
 
-        public void cardList()
+        public List<Card> cardList(string directory, string boxId)
         {
-            // Returns a list of all the cards in a box.
+            var directoryJson = File.ReadAllText(directory);
+            Dictionary<string, Box> boxList = JsonSerializer.Deserialize<Dictionary<string, Box>>(directoryJson) ?? new Dictionary<string, Box>();
+            List<Card> cardList = new List<Card>();
+            foreach (string key in boxList[boxId].Card.Keys)
+            {
+                cardList.Add(boxList[boxId].Card[key]);
+            }
+            return cardList;
         }
 
-        public void lastAccessed()
+        public List<Card> lastAccessed()
         {
-            // Returns a list of all the recently accessed directories.
+            var cacheJson = File.ReadAllText(@"cache.json");
+            Setup setup = JsonSerializer.Deserialize<Setup>(cacheJson) ?? new Setup();
+            return setup.LastAccessed;
         }
     }
 }
