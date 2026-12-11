@@ -5,8 +5,31 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:frontend"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
+        Title="Shortcut" Height="800" Width="1110"
+        ResizeMode="NoResize">
 
-    </Grid>
+    <StackPanel>
+        <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
+            <Border BorderBrush="#B58951" BorderThickness="10" Width="700" Height="600">
+                <WrapPanel Background="#E4D0AE" Width="750" Height="600">
+                </WrapPanel>
+            </Border>
+
+            <StackPanel Background="#EFFFFF" Width="400" Height="600">
+            </StackPanel>
+        </StackPanel>
+        
+        <Border Width="1110" Height="200">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0 0" EndPoint="0 1">
+                    <LinearGradientBrush.GradientStops>
+                        <GradientStop Offset="0" Color="#815156" />
+                        <GradientStop Offset="1" Color="#5E1D1E" />
+                    </LinearGradientBrush.GradientStops>
+                </LinearGradientBrush>
+            </Border.Background>
+            <Grid>
+            </Grid>
+        </Border>
+    </StackPanel>
 </Window>
