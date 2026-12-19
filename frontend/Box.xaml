@@ -1,0 +1,40 @@
+<UserControl x:Class="frontend.Box"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    
+    <StackPanel>
+        <Canvas Width="190" Height="20">
+            <Line X1="0" X2="90" Y1="20" Y2="0" Stroke="#A48B54" StrokeThickness="5" />
+            <Line X1="100" X2="190" Y1="0" Y2="20" Stroke="#A48B54" StrokeThickness="5" />
+        </Canvas>
+
+        <Canvas>
+            <Rectangle Width="190" Height="100" Fill="#A48B54" Canvas.Left="0" Canvas.Top="0" />
+
+            <!-- Label that requires data. -->
+            <Label Content="Test" 
+                Canvas.Left="20" Canvas.Top="25"
+                Background="#F8F8F8" 
+                FontSize="16"
+                Width="150" Height="50" HorizontalContentAlignment="Center" 
+                VerticalContentAlignment="Center" />
+
+            <Rectangle Width="4" Height="15" 
+                Fill="#ADF1F2" Opacity="0.5"
+                RenderTransformOrigin="0.5,0.5"
+                Canvas.Right="20" Canvas.Top="20">
+                <Rectangle.RenderTransform>
+                    <RotateTransform Angle="143.49" />
+                </Rectangle.RenderTransform>
+            </Rectangle>
+            <Rectangle Width="4" Height="15" 
+                Fill="#ADF1F2" Opacity="0.5"
+                RenderTransformOrigin="0.5,0.5"
+                Canvas.Left="20" Canvas.Top="65">
+                <Rectangle.RenderTransform>
+                    <RotateTransform Angle="143.49" />
+                </Rectangle.RenderTransform>
+            </Rectangle>
+        </Canvas>
+    </StackPanel>
+</UserControl>
